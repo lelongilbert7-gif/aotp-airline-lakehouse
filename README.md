@@ -6,18 +6,22 @@
 > through a Bronze → Silver → Gold medallion architecture.
 
 ---
-
 ## Architecture
-SOURCES                    INGEST              MEDALLION              SERVE
-─────────────────────────────────────────────────────────────────────────────
-BTS Flight CSVs    ──▶  Pipeline Copy  ──▶  BRONZE (raw Delta)
-SQL DB in Fabric   ──▶  Mirroring      ──▶  SILVER (cleaned +       Direct Lake
-(airlines/airports)      + Shortcuts         weather-joined)    ──▶  Semantic Model
-Open-Meteo API     ──▶  Spark Notebook ──▶  GOLD  (star schema,     + 7 DAX measures
-(free, no API key)                           V-Order optimized)       + Activator alert
-ORCHESTRATION: Fabric Data Pipeline — scheduled daily 6:00 AM EAT
-LIFECYCLE:     Git (GitHub) → Deployment pipeline Dev → Test → Prod
----
+
+**Sources → Ingest → Medallion → Serve**
+
+| Layer | Source | Method | Output |
+|-------|--------|--------|--------|
+| 🟤 Bronze | BTS Flight CSVs | Pipeline Copy | Raw Delta, append-only |
+| 🟤 Bronze | SQL DB in Fabric (airlines/airports) | Mirroring + OneLake Shortcuts | Dimension tables |
+| 🟤 Bronze | Open-Meteo Weather API | Spark notebook | Daily weather per airport |
+| ⚪ Silver | bronze_flights + bronze_weather | PySpark joins + casts | Cleaned, weather-enriched flights |
+| 🟡 Gold | silver_flights | PySpark aggregations | Star schema, V-Order optimized |
+| 📊 Serve | gold_agg_carrier_daily | Direct Lake semantic model | 7 DAX measures + Power BI report |
+
+**Orchestration:** Fabric Data Pipeline — scheduled daily 6:00 AM EAT
+
+**Lifecycle:** Git (GitHub) → Deployment pipeline Dev → Test → Prod
 
 ## Data Sources
 
