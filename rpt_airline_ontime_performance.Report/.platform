@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "rpt_airline_ontime_performance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6b1fee69-3611-bd28-49ca-e32390448100"
+  }
+}

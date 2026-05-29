@@ -1,0 +1,87 @@
+{
+  "config": "{\"version\":\"5.73\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY26SU05\",\"version\":{\"visual\":\"2.9.0\",\"report\":\"3.3.0\",\"page\":\"2.3.1\"},\"type\":2}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"queryLimitOption\":6,\"useEnhancedTooltips\":true,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true,\"allowInlineExploration\":true},\"objects\":{\"section\":[{\"properties\":{\"verticalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Top'\"}}}}}],\"outspacePane\":[{\"properties\":{\"expanded\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]},\"creationSource\":\"QuickCreate\"}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY26SU05",
+            "path": "BaseThemes/CY26SU05.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Page 1",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "6afb7c5f64a5d7776eb7",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"09f71440e190453e8a02\",\"layouts\":[{\"id\":0,\"position\":{\"x\":900.0170664643974,\"y\":231.55778894472363,\"z\":5,\"width\":308.74371859296485,\"height\":138.35213804873425,\"tabOrder\":5}}],\"singleVisual\":{\"visualType\":\"cardVisual\",\"projections\":{\"Data\":[{\"queryRef\":\"gold_agg_carrier_daily.Cancellation Rate %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"g\",\"Entity\":\"gold_agg_carrier_daily\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"Cancellation Rate %\"},\"Name\":\"gold_agg_carrier_daily.Cancellation Rate %\",\"NativeReferenceName\":\"Cancellation Rate %\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"Cancellation Rate %\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true}}",
+          "filters": "[]",
+          "height": 138.35,
+          "width": 308.74,
+          "x": 900.02,
+          "y": 231.56,
+          "z": 5.00
+        },
+        {
+          "config": "{\"name\":\"806bbde782f64a3c4801\",\"layouts\":[{\"id\":0,\"position\":{\"x\":639.3325116146772,\"y\":83.01128282924054,\"z\":3,\"width\":250.49018678297148,\"height\":100.48734237223856,\"tabOrder\":3}}],\"singleVisual\":{\"visualType\":\"cardVisual\",\"projections\":{\"Data\":[{\"queryRef\":\"Sum(gold_agg_carrier_daily.total_flights)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"g\",\"Entity\":\"gold_agg_carrier_daily\",\"Type\":0}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"total_flights\"}},\"Function\":0},\"Name\":\"Sum(gold_agg_carrier_daily.total_flights)\",\"NativeReferenceName\":\"Sum of total_flights\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"total_flights\"}},\"Function\":0}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true}}",
+          "filters": "[]",
+          "height": 100.49,
+          "width": 250.49,
+          "x": 639.33,
+          "y": 83.01,
+          "z": 3.00
+        },
+        {
+          "config": "{\"name\":\"cac14cada423f0cffb46\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":83.01128282924054,\"z\":0,\"width\":639.3325116146772,\"height\":297.09301223096617,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"gold_agg_carrier_daily.Reporting_Airline\",\"active\":true}],\"Y\":[{\"queryRef\":\"gold_agg_carrier_daily.On-Time %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"g\",\"Entity\":\"gold_agg_carrier_daily\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"Reporting_Airline\"},\"Name\":\"gold_agg_carrier_daily.Reporting_Airline\",\"NativeReferenceName\":\"Reporting_Airline\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"On-Time %\"},\"Name\":\"gold_agg_carrier_daily.On-Time %\",\"NativeReferenceName\":\"On-Time %\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"On-Time %\"}}}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 297.09,
+          "width": 639.33,
+          "x": 0.00,
+          "y": 83.01,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"d55222ef52bfdc7bac67\",\"layouts\":[{\"id\":0,\"position\":{\"x\":639.3325116146772,\"y\":214.08172940172562,\"z\":4,\"width\":225.73243576372428,\"height\":155.82819759173225,\"tabOrder\":4}}],\"singleVisual\":{\"visualType\":\"cardVisual\",\"projections\":{\"Data\":[{\"queryRef\":\"gold_agg_carrier_daily.On-Time %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"g\",\"Entity\":\"gold_agg_carrier_daily\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"On-Time %\"},\"Name\":\"gold_agg_carrier_daily.On-Time %\",\"NativeReferenceName\":\"On-Time %\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"On-Time %\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true}}",
+          "filters": "[]",
+          "height": 155.83,
+          "width": 225.73,
+          "x": 639.33,
+          "y": 214.08,
+          "z": 4.00
+        },
+        {
+          "config": "{\"name\":\"dd40789f4779d2ecc4c4\",\"layouts\":[{\"id\":0,\"position\":{\"x\":549.0395373091875,\"y\":400.4930311937044,\"z\":1,\"width\":659.7212477481748,\"height\":318.9380866597137,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"gold_agg_carrier_daily.Reporting_Airline\",\"active\":true}],\"Y\":[{\"queryRef\":\"gold_agg_carrier_daily.Avg Departure Delay (min)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"g\",\"Entity\":\"gold_agg_carrier_daily\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"Reporting_Airline\"},\"Name\":\"gold_agg_carrier_daily.Reporting_Airline\",\"NativeReferenceName\":\"Reporting_Airline\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"Avg Departure Delay (min)\"},\"Name\":\"gold_agg_carrier_daily.Avg Departure Delay (min)\",\"NativeReferenceName\":\"Avg Departure Delay (min)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"Avg Departure Delay (min)\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true}}",
+          "filters": "[]",
+          "height": 318.94,
+          "width": 659.72,
+          "x": 549.04,
+          "y": 400.49,
+          "z": 1.00
+        },
+        {
+          "config": "{\"name\":\"e98b34a14f2cb7734ade\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":400.4930311937044,\"z\":2,\"width\":505.34938845169245,\"height\":318.9380866597137,\"tabOrder\":2}}],\"singleVisual\":{\"visualType\":\"scatterChart\",\"projections\":{\"X\":[{\"queryRef\":\"gold_agg_carrier_daily.Avg Departure Delay (min)\",\"active\":true}],\"Y\":[{\"queryRef\":\"gold_agg_carrier_daily.Weather Delay Share %\"}],\"Category\":[{\"queryRef\":\"gold_agg_carrier_daily.Reporting_Airline\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"g\",\"Entity\":\"gold_agg_carrier_daily\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"Avg Departure Delay (min)\"},\"Name\":\"gold_agg_carrier_daily.Avg Departure Delay (min)\",\"NativeReferenceName\":\"Avg Departure Delay (min)\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"Weather Delay Share %\"},\"Name\":\"gold_agg_carrier_daily.Weather Delay Share %\",\"NativeReferenceName\":\"Weather Delay Share %\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"Reporting_Airline\"},\"Name\":\"gold_agg_carrier_daily.Reporting_Airline\",\"NativeReferenceName\":\"Reporting_Airline\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 318.94,
+          "width": 505.35,
+          "x": 0.00,
+          "y": 400.49,
+          "z": 2.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

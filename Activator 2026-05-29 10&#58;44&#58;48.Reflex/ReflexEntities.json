@@ -1,0 +1,152 @@
+[
+  {
+    "uniqueIdentifier": "80f9930f-0c52-4603-925f-907b5af581e6",
+    "payload": {
+      "name": "sm_aotp",
+      "type": "pbiMetrics"
+    },
+    "type": "container-v1"
+  },
+  {
+    "uniqueIdentifier": "d933740d-9d46-4cbd-957f-0c45095585b2",
+    "payload": {
+      "name": "PowerBI Metric",
+      "runSettings": {
+        "executionIntervalInSeconds": 3600
+      },
+      "query": {
+        "queryString": "{\r\n  \"provider\": {},\r\n  \"metrics\": [\r\n    {\r\n      \"measure\": \"On-Time %\"\r\n    }\r\n  ]\r\n}"
+      },
+      "metricDefinition": "{\"name\":\"On-Time %\",\"definition\":{\"datasetId\":\"7a5b69a5-a4e4-994b-484a-bd4632e328aa\",\"aggregation\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"gold_agg_carrier_daily\"}},\"Property\":\"On-Time %\"},\"Name\":\"On-Time %\"},\"dimensions\":[]},\"type\":\"DatasetMetric\"}",
+      "metadata": {
+        "datasetId": "7a5b69a5-a4e4-994b-484a-bd4632e328aa",
+        "reportWorkspaceId": "61baf827-8f24-4442-b169-65fe894f8e57",
+        "reportId": "90448100-e323-49ca-bd28-36116b1fee69",
+        "visualId": "d55222ef52bfdc7bac67",
+        "pageId": "6afb7c5f64a5d7776eb7",
+        "measureName": "On-Time %",
+        "datasetWorkspaceId": "00000000-0000-0000-0000-000000000000"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "80f9930f-0c52-4603-925f-907b5af581e6"
+      }
+    },
+    "type": "powerBiSource-v1"
+  },
+  {
+    "uniqueIdentifier": "c20574fa-8398-4aff-af89-191f9c3e03c8",
+    "payload": {
+      "name": "sm_aotp",
+      "parentContainer": {
+        "targetUniqueIdentifier": "80f9930f-0c52-4603-925f-907b5af581e6"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"templateId\":\"SourceEvent\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"SourceEventStep\",\"id\":\"99c0a2a8-5f92-45b8-b11b-0309faa78e74\",\"rows\":[{\"name\":\"SourceSelector\",\"kind\":\"SourceReference\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"d933740d-9d46-4cbd-957f-0c45095585b2\"}]}]}]}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "c9f88e40-36a5-43e3-8ce2-eba460e9ad2e",
+    "payload": {
+      "name": "On-Time %",
+      "parentContainer": {
+        "targetUniqueIdentifier": "80f9930f-0c52-4603-925f-907b5af581e6"
+      },
+      "definition": {
+        "type": "Object"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "a6d4633a-8bac-4b03-9d5e-81f8096318d1",
+    "payload": {
+      "name": "___type",
+      "parentObject": {
+        "targetUniqueIdentifier": "c9f88e40-36a5-43e3-8ce2-eba460e9ad2e"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "80f9930f-0c52-4603-925f-907b5af581e6"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"templateId\":\"IdentityPartAttribute\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"IdPartStep\",\"id\":\"d7d0b81e-0e21-4376-a29e-4c2f1e89f28c\",\"rows\":[{\"name\":\"TypeAssertion\",\"kind\":\"TypeAssertion\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}]}]}]}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "d1aee5de-b670-4fc8-a8d4-b797a46985dd",
+    "payload": {
+      "name": "___type tuple",
+      "parentObject": {
+        "targetUniqueIdentifier": "c9f88e40-36a5-43e3-8ce2-eba460e9ad2e"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "80f9930f-0c52-4603-925f-907b5af581e6"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"templateId\":\"IdentityTupleAttribute\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"IdStructureStep\",\"id\":\"0d1d6e78-d831-4669-9cea-1179d7093fb7\",\"rows\":[{\"name\":\"IdPart\",\"kind\":\"IdPart\",\"arguments\":[{\"kind\":\"AttributeReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"a6d4633a-8bac-4b03-9d5e-81f8096318d1\"}],\"name\":\"idPart\"}]}]}]}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "1ca37ee3-d255-4c57-86ae-7f65687df8fd",
+    "payload": {
+      "name": "PowerBI Metric",
+      "parentObject": {
+        "targetUniqueIdentifier": "c9f88e40-36a5-43e3-8ce2-eba460e9ad2e"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "80f9930f-0c52-4603-925f-907b5af581e6"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"templateId\":\"SplitEvent\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"SplitEventStep\",\"id\":\"bf8170b6-f01e-40b3-a713-9688e9652e35\",\"rows\":[{\"name\":\"EventSelector\",\"kind\":\"Event\",\"arguments\":[{\"kind\":\"EventReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"c20574fa-8398-4aff-af89-191f9c3e03c8\"}],\"name\":\"event\"}]},{\"name\":\"FieldIdMapping\",\"kind\":\"FieldIdMapping\",\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"___type\"},{\"kind\":\"AttributeReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"a6d4633a-8bac-4b03-9d5e-81f8096318d1\"}],\"name\":\"idPart\"}]},{\"name\":\"SplitEventOptions\",\"kind\":\"EventOptions\",\"arguments\":[{\"name\":\"isAuthoritative\",\"type\":\"boolean\",\"value\":true}]}]}]}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "e6e17952-07dd-432b-a496-faa35b4ccbe5",
+    "payload": {
+      "name": "On-Time %",
+      "parentObject": {
+        "targetUniqueIdentifier": "c9f88e40-36a5-43e3-8ce2-eba460e9ad2e"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "80f9930f-0c52-4603-925f-907b5af581e6"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"EventSelectStep\",\"id\":\"3e0fe3a4-0ecf-48c2-8589-28d15d5f6da6\",\"rows\":[{\"name\":\"EventSelector\",\"kind\":\"Event\",\"arguments\":[{\"kind\":\"EventReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"1ca37ee3-d255-4c57-86ae-7f65687df8fd\"}],\"name\":\"event\"}]},{\"name\":\"EventFieldSelector\",\"kind\":\"EventField\",\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"On-Time %\"}]}]},{\"name\":\"EventComputeStep\",\"id\":\"68cc810c-d5d7-40a8-b26c-d8c0cb6226a0\",\"rows\":[{\"name\":\"TypeAssertion\",\"kind\":\"TypeAssertion\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}]}]}]}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "6902d6c5-413d-4e23-afc9-6e3240c63d90",
+    "payload": {
+      "name": "On-Time % Alert",
+      "parentObject": {
+        "targetUniqueIdentifier": "c9f88e40-36a5-43e3-8ce2-eba460e9ad2e"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "80f9930f-0c52-4603-925f-907b5af581e6"
+      },
+      "definition": {
+        "type": "Rule",
+        "instance": "{\"templateId\":\"AttributeTrigger\",\"templateVersion\":\"1.2.3\",\"steps\":[{\"name\":\"ScalarSelectStep\",\"id\":\"b858e263-319f-44c9-9710-21b7bbd43665\",\"rows\":[{\"name\":\"AttributeSelector\",\"kind\":\"Attribute\",\"arguments\":[{\"kind\":\"AttributeReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"e6e17952-07dd-432b-a496-faa35b4ccbe5\"}],\"name\":\"attribute\"}]}]},{\"name\":\"ScalarDetectStep\",\"id\":\"fb3d241d-44a8-4bb4-95ea-bedb1153edea\",\"rows\":[{\"name\":\"NumberBecomes\",\"kind\":\"NumberBecomes\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"BecomesGreaterThan\"},{\"name\":\"value\",\"type\":\"number\",\"value\":77.0}]},{\"name\":\"OccurrenceOption\",\"kind\":\"EachTime\",\"arguments\":[]}]},{\"name\":\"ActStep\",\"id\":\"b13832ee-5574-44f4-ac08-b6dacacc2522\",\"rows\":[{\"name\":\"EmailBinding\",\"kind\":\"EmailMessage\",\"arguments\":[{\"name\":\"messageLocale\",\"type\":\"string\",\"value\":\"\"},{\"name\":\"sentTo\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"gilbert@lelongilbert7gmail.onmicrosoft.com\"}]},{\"name\":\"copyTo\",\"type\":\"array\",\"values\":[]},{\"name\":\"bCCTo\",\"type\":\"array\",\"values\":[]},{\"name\":\"subject\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"On-Time % Alert\"}]},{\"name\":\"headline\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"The trigger condition has been met for your Power BI report\"}]},{\"name\":\"optionalMessage\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"\"}]},{\"name\":\"additionalInformation\",\"type\":\"array\",\"values\":[{\"kind\":\"NameReferencePair\",\"type\":\"complex\",\"arguments\":[{\"name\":\"name\",\"type\":\"string\",\"value\":\"On-Time %\"},{\"kind\":\"AttributeReference\",\"type\":\"complexReference\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"e6e17952-07dd-432b-a496-faa35b4ccbe5\"}],\"name\":\"reference\"}]}]}]}]}]}",
+        "settings": {
+          "shouldRun": true,
+          "shouldApplyRuleOnUpdate": false
+        }
+      }
+    },
+    "type": "timeSeriesView-v1"
+  }
+]

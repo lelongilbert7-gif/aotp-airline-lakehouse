@@ -1,0 +1,176 @@
+table silver_flights
+	lineageTag: 899ab0c9-fdd2-4c28-80aa-c3b1a56f9310
+	sourceLineageTag: [dbo].[silver_flights]
+
+	column flight_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3bbb651c-1f78-4765-9d27-efa305d177ca
+		sourceLineageTag: flight_date
+		summarizeBy: none
+		sourceColumn: flight_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reporting_Airline
+		dataType: string
+		lineageTag: d488b994-44b0-4d0e-8dc6-d6c95ce1c1e1
+		sourceLineageTag: Reporting_Airline
+		summarizeBy: none
+		sourceColumn: Reporting_Airline
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origin
+		dataType: string
+		lineageTag: 686c601a-53c9-48cf-a8dc-98008beefded
+		sourceLineageTag: Origin
+		summarizeBy: none
+		sourceColumn: Origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dest
+		dataType: string
+		lineageTag: d591e637-63c5-4bf0-a377-87a069be65b5
+		sourceLineageTag: Dest
+		summarizeBy: none
+		sourceColumn: Dest
+
+		annotation SummarizationSetBy = Automatic
+
+	column dep_delay_min
+		dataType: double
+		lineageTag: 68693450-3667-447c-815a-a15a7e96c221
+		sourceLineageTag: dep_delay_min
+		summarizeBy: sum
+		sourceColumn: dep_delay_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column arr_delay_min
+		dataType: double
+		lineageTag: 963d2c70-4545-4542-90e1-47e2994189bf
+		sourceLineageTag: arr_delay_min
+		summarizeBy: sum
+		sourceColumn: arr_delay_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_cancelled
+		dataType: int64
+		formatString: 0
+		lineageTag: e2402981-bc7a-4e04-a4b2-06d409496131
+		sourceLineageTag: is_cancelled
+		summarizeBy: sum
+		sourceColumn: is_cancelled
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_delayed_15
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b82e412-98eb-4b4f-936b-c01d4e0bf1db
+		sourceLineageTag: is_delayed_15
+		summarizeBy: sum
+		sourceColumn: is_delayed_15
+
+		annotation SummarizationSetBy = Automatic
+
+	column CancellationCode
+		dataType: string
+		lineageTag: e64e035d-6444-447d-8719-42b8197ce3da
+		sourceLineageTag: CancellationCode
+		summarizeBy: none
+		sourceColumn: CancellationCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column weather_delay_min
+		dataType: double
+		lineageTag: dadf8670-6a83-4852-977d-850063c583f4
+		sourceLineageTag: weather_delay_min
+		summarizeBy: sum
+		sourceColumn: weather_delay_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column carrier_delay_min
+		dataType: double
+		lineageTag: 66e79edf-ed55-4e98-8304-f0cf13b89379
+		sourceLineageTag: carrier_delay_min
+		summarizeBy: sum
+		sourceColumn: carrier_delay_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column precip_mm
+		dataType: double
+		lineageTag: 57d54d05-20ad-454a-9f78-d23a67227c71
+		sourceLineageTag: precip_mm
+		summarizeBy: sum
+		sourceColumn: precip_mm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column snow_cm
+		dataType: double
+		lineageTag: 6ff1d49e-95f6-4776-87ad-3aa7d9b8b31a
+		sourceLineageTag: snow_cm
+		summarizeBy: sum
+		sourceColumn: snow_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column wind_max
+		dataType: double
+		lineageTag: c29a61f7-3652-4287-9ae5-f5b228c9b31d
+		sourceLineageTag: wind_max
+		summarizeBy: sum
+		sourceColumn: wind_max
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tmax
+		dataType: double
+		lineageTag: 48b9c743-dd8c-47b6-904d-2cf8896e4af6
+		sourceLineageTag: tmax
+		summarizeBy: sum
+		sourceColumn: tmax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tmin
+		dataType: double
+		lineageTag: 8be1ee7d-03cb-4c73-b4cc-0b9b1070a7e4
+		sourceLineageTag: tmin
+		summarizeBy: sum
+		sourceColumn: tmin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition silver_flights = entity
+		mode: directLake
+		source
+			entityName: silver_flights
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_aotp'
+

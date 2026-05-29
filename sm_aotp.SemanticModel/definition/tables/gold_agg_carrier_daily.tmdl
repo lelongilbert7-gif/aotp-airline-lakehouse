@@ -1,0 +1,245 @@
+table gold_agg_carrier_daily
+	lineageTag: 5be84d5b-c935-4c2f-8a56-5c10175054a0
+	sourceLineageTag: [dbo].[gold_agg_carrier_daily]
+
+	measure 'On-Time %' = ```
+			
+			DIVIDE(
+			    SUMX(gold_agg_carrier_daily, 
+			         gold_agg_carrier_daily[total_flights] * gold_agg_carrier_daily[ontime_rate]),
+			    SUM(gold_agg_carrier_daily[total_flights])
+			) * 100
+			```
+		lineageTag: 30f0fd9e-339e-4eba-b01c-1a56d9f7b403
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Departure Delay (min)' =
+			
+			AVERAGE(gold_agg_carrier_daily[avg_dep_delay])
+		lineageTag: c46deb9e-068b-41b2-9a29-f9f1686c43a2
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cancellation Rate %' =
+			
+			DIVIDE(
+			    SUM(gold_agg_carrier_daily[total_cancelled]),
+			    SUM(gold_agg_carrier_daily[total_flights])
+			) * 100
+		lineageTag: 32997203-1131-403a-b9bd-0c9da2fe26e7
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Weather Delay Share %' = ```
+			
+			DIVIDE(
+			    SUM(gold_agg_carrier_daily[total_weather_delay_min]),
+			    SUM(gold_agg_carrier_daily[total_weather_delay_min]) 
+			    + SUM(gold_agg_carrier_daily[total_carrier_delay_min])
+			) * 100
+			```
+		lineageTag: 22662e1f-3fa5-4545-828c-7e579f8aa310
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Flights' =
+			
+			SUM(gold_agg_carrier_daily[total_flights])
+		formatString: 0
+		lineageTag: 8d311109-9ced-4ee2-8f63-083619f26e5a
+
+		changedProperty = Name
+
+	measure 'Avg Precipitation (mm)' =
+			
+			AVERAGE(gold_agg_carrier_daily[avg_precip_mm])
+		lineageTag: 88fece42-fc59-4f6b-8e80-329e9aadd95f
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'High Precip Delay (min)' =
+			
+			CALCULATE(
+			    AVERAGE(gold_agg_carrier_daily[avg_dep_delay]),
+			    gold_agg_carrier_daily[avg_precip_mm] > 5
+			)
+		lineageTag: f7e949a6-8cb4-46c3-b415-809103b99455
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flight_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 575dcd4d-9635-4896-93a2-ed6a4ec79308
+		sourceLineageTag: flight_date
+		summarizeBy: none
+		sourceColumn: flight_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reporting_Airline
+		dataType: string
+		lineageTag: 3ada8081-90b5-486c-b1a8-051bff22c6e7
+		sourceLineageTag: Reporting_Airline
+		summarizeBy: none
+		sourceColumn: Reporting_Airline
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origin
+		dataType: string
+		lineageTag: 8ebf7dd7-0e5a-4e25-8909-f2ffa7236ddc
+		sourceLineageTag: Origin
+		summarizeBy: none
+		sourceColumn: Origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dest
+		dataType: string
+		lineageTag: 34f35856-4114-4085-9f48-ee4ad4286b2c
+		sourceLineageTag: Dest
+		summarizeBy: none
+		sourceColumn: Dest
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_flights
+		dataType: int64
+		formatString: 0
+		lineageTag: 82074c0b-61ba-458b-b264-b798a63b1ea0
+		sourceLineageTag: total_flights
+		summarizeBy: sum
+		sourceColumn: total_flights
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_dep_delay
+		dataType: double
+		lineageTag: d1b0896f-d1bf-4025-b850-bf1bb70f8cf7
+		sourceLineageTag: avg_dep_delay
+		summarizeBy: sum
+		sourceColumn: avg_dep_delay
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_cancelled
+		dataType: int64
+		formatString: 0
+		lineageTag: a97e3ae6-c9e9-428e-a3c8-9d2f99b2196a
+		sourceLineageTag: total_cancelled
+		summarizeBy: sum
+		sourceColumn: total_cancelled
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancel_rate
+		dataType: double
+		lineageTag: 83a6af12-a703-472b-899c-feea84d576ca
+		sourceLineageTag: cancel_rate
+		summarizeBy: sum
+		sourceColumn: cancel_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delay15_rate
+		dataType: double
+		lineageTag: f72e4607-012a-4508-807d-baf800fa7995
+		sourceLineageTag: delay15_rate
+		summarizeBy: sum
+		sourceColumn: delay15_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_weather_delay_min
+		dataType: double
+		lineageTag: a940f6d4-924e-4224-b12d-e9504c4c38b6
+		sourceLineageTag: total_weather_delay_min
+		summarizeBy: sum
+		sourceColumn: total_weather_delay_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_carrier_delay_min
+		dataType: double
+		lineageTag: d882e71a-fe6b-4ce5-80f6-8ae5cdc4fbab
+		sourceLineageTag: total_carrier_delay_min
+		summarizeBy: sum
+		sourceColumn: total_carrier_delay_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ontime_rate
+		dataType: double
+		lineageTag: a9b19126-b942-4102-b760-aaba7dd5289b
+		sourceLineageTag: ontime_rate
+		summarizeBy: sum
+		sourceColumn: ontime_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_precip_mm
+		dataType: double
+		lineageTag: a336a178-cffe-4860-ab89-3fb01d4e0f9a
+		sourceLineageTag: avg_precip_mm
+		summarizeBy: sum
+		sourceColumn: avg_precip_mm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_snow_cm
+		dataType: double
+		lineageTag: 9ba1a81b-2fca-400e-ad8c-5931f0a6dcbc
+		sourceLineageTag: avg_snow_cm
+		summarizeBy: sum
+		sourceColumn: avg_snow_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_wind_max
+		dataType: double
+		lineageTag: ff3e1e71-3d39-4a37-9a3a-c2a8a564d6e1
+		sourceLineageTag: avg_wind_max
+		summarizeBy: sum
+		sourceColumn: avg_wind_max
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition gold_agg_carrier_daily = entity
+		mode: directLake
+		source
+			entityName: gold_agg_carrier_daily
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_aotp'
+

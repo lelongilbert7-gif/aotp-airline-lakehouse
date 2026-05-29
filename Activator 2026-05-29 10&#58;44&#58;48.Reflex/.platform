@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Reflex",
+    "displayName": "Activator 2026-05-29 10:44:48"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e302dcd5-8cd3-bee8-46e4-03e8d3de9ea2"
+  }
+}

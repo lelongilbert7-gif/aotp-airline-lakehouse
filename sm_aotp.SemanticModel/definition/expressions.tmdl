@@ -1,0 +1,11 @@
+expression 'DirectLake - lh_aotp' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/61baf827-8f24-4442-b169-65fe894f8e57/7a33710b-f2f9-47f4-8952-05a3a306dfb3", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: 4a504c4c-c61f-4dd5-a5c8-71582a64357e
+
+	annotation PBI_IncludeFutureArtifacts = False
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[bronze_flights]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo_1].[dim_airport]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo_1].[dim_airline]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo_1].[dim_cancel_reason]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[bronze_weather]"}},"objectType":"Table"}]
+
